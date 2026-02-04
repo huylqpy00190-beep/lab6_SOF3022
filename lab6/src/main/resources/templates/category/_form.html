@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/category/index}" th:object="${item}" method="post">
+    <div class="card">
+        <div class="card-header">CATEGORY ADMINISTRATION</div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Category ID:</label>
+                <input th:field="*{id}" class="form-control" placeholder="ID?" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Name:</label>
+                <input th:field="*{name}" class="form-control" placeholder="Name?" />
+            </div>
+        </div>
+        <div class="card-footer">
+            <button th:formaction="@{/category/create}" class="btn btn-primary">Create</button>
+            <button th:formaction="@{/category/update}" class="btn btn-success">Update</button>
+            <a th:href="@{|/category/delete/${item.id}|}" class="btn btn-danger">Delete</a>
+            <a th:href="@{/category/index}" class="btn btn-info">Reset</a>
+        </div>
+    </div>
+</form>
+</body>
+</html>

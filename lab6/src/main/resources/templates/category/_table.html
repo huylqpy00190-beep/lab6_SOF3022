@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table class="table table-bordered mt-3">
+    <thead class="table-dark text-center">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="category : ${items}">
+        <td th:text="${category.id}"></td>
+        <td th:text="${category.name}"></td>
+        <td class="text-center">
+            <a th:href="@{|/category/edit/${category.id}|}" class="btn btn-warning btn-sm">Edit</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
